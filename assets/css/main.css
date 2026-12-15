@@ -443,6 +443,15 @@ code {
   max-width: none;
   height: auto;
   margin: 0 auto;
+  /* Keep the pre's monospace font out of diagrams without an explicit SVG font. */
+  font-family: var(--font-sans);
+}
+
+/* Let Mermaid measure wrapped labels even when page zoom rounds their width. */
+.mermaid-diagram span.nodeLabel,
+.mermaid-diagram span.edgeLabel {
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
 }
 
 .code-block {

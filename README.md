@@ -60,7 +60,13 @@ flowchart TB
 ```
 ````
 
-In a flowchart, `TB` lays out nodes from top to bottom; use `LR` for left to right.
+In a flowchart, `TB` lays out nodes from top to bottom. Use `LR` for left to right.
+Node labels wrap at 240 px by default. Use `<br/>` in a quoted label to choose
+a line break, or set `config.flowchart.wrappingWidth` in the diagram's YAML to
+adjust the width. For a custom font stack, set `config.fontFamily` alongside
+`themeVariables`. Mermaid 12.2.0 can discard values containing `sans-serif`
+inside `themeVariables`.
+
 See the [Mermaid flowchart reference](https://mermaid.js.org/syntax/flowchart.html)
 for other syntax. The theme currently loads Mermaid 12.2.0 from jsDelivr on pages
 with diagrams. It uses Mermaid's `strict` security level, which disables
