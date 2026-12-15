@@ -59,6 +59,11 @@ flowchart TB
 ```
 ````
 
+节点标签默认在 240 像素处换行。需要指定断行位置时，可在带引号的标签中使用 `<br/>`，
+例如 `A["证书门户<br/>127.0.0.1:8080"]`。单张图的换行宽度可用 `config.flowchart.wrappingWidth` 调整。
+自定义字体时，把 `fontFamily` 放在 `config` 下，与 `themeVariables` 同级。
+Mermaid 12.2.0 可能会过滤掉 `themeVariables` 中含有 `sans-serif` 的字体配置。
+
 流程图中的 `TB` 表示从上到下，改成 `LR` 则从左到右。其他写法可查阅
 [Mermaid 流程图语法](https://mermaid.js.org/syntax/flowchart.html)。主题目前仅在含图表的页面
 通过 jsDelivr 加载 Mermaid 12.2.0，并使用其 `strict` 安全级别；图表内的交互式点击功能因此不可用。
