@@ -46,6 +46,18 @@
 
 This repository now contains the project governance baseline, the initial architecture definition, and the first Hugo theme skeleton at the repository root.
 
+## Bilibili Videos
+
+Place the shortcode on its own line in Markdown, replacing the example BV ID
+with the one from the video URL.
+
+```markdown
+{{< bilibili "BV1B7411m7LV" >}}
+```
+
+The player fits the article width at 16:9, supports fullscreen, and waits
+for the reader to start playback. The shortcode works with raw HTML disabled.
+
 ## Mermaid Diagrams
 
 Encanta renders Markdown code fences labeled `mermaid` as diagrams. Write diagram
