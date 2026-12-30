@@ -701,6 +701,16 @@ code {
   border: 0;
 }
 
+.embed-frame figcaption {
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+
+.embed-frame figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .embed-frame-music {
   max-width: 540px;
 }

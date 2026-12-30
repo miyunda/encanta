@@ -24,7 +24,7 @@ try {
   }
 
   const html = build('{{< bilibili "BV17x411w7KC" >}}');
-  const iframe = html.match(/<figure class="embed-frame embed-frame-video">\s*(<iframe\b[^>]*>)/)?.[1];
+  const iframe = html.match(/<div class="embed-frame-video">\s*(<iframe\b[^>]*>)/)?.[1];
   assert.ok(iframe, 'Expected a player in the responsive video container');
   assert.match(iframe, /\ballowfullscreen\b/);
   const src = iframe.match(/src="([^"]+)"/)[1].replaceAll('&amp;', '&');
@@ -32,6 +32,12 @@ try {
   assert.equal(player.origin + player.pathname, 'https://player.bilibili.com/player.html');
   assert.equal(player.searchParams.get('bvid'), 'BV17x411w7KC');
   assert.equal(player.searchParams.get('autoplay'), '0');
+
+  const videoURL = 'https://www.bilibili.com/video/BV17x411w7KC/';
+  const caption = html.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1];
+  assert.ok(caption?.includes(`href="${videoURL}"`), 'Expected a direct link outside the player');
+  const feed = readFileSync(join(site, 'public/index.xml'), 'utf8');
+  assert.ok(feed.includes(videoURL), 'Expected the direct link in the RSS summary');
 
   for (const shortcode of [
     '{{< bilibili >}}',
