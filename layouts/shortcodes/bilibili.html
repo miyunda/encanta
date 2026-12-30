@@ -1,19 +1,22 @@
 {{- $bvid := .Get 0 | default "" -}}
-{{- if or (ne (len .Params) 1) (not (findRE "^BV[0-9A-Za-z]{10}$" $bvid)) -}}
-  {{- errorf "bilibili shortcode expects one BV ID, e.g. BV1B7411m7LV at %s" .Position -}}
+{{- $part := .Get 1 -}}
+{{- if or (gt (len .Params) 2) (not (findRE "^BV[0-9A-Za-z]{10}$" $bvid)) -}}
+  {{- errorf "bilibili shortcode expects one BV ID and an optional part number, e.g. BV1pJ411e7qd 2 at %s" .Position -}}
+{{- else if and (eq (len .Params) 2) (not (findRE "^[1-9][0-9]*$" $part)) -}}
+  {{- errorf "bilibili shortcode expects a positive integer for the part number at %s" .Position -}}
 {{- else -}}
   <figure class="embed-frame">
     <div class="embed-frame-video">
       <iframe
-        src="https://player.bilibili.com/player.html?bvid={{ $bvid }}&amp;autoplay=0"
-        title="Bilibili video {{ $bvid }}"
+        src="https://player.bilibili.com/player.html?bvid={{ $bvid }}&amp;autoplay=0{{ with $part }}&amp;p={{ . }}{{ end }}"
+        title="Bilibili video {{ $bvid }}{{ with $part }} P{{ . }}{{ end }}"
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
     </div>
     <figcaption>
-      <a href="https://www.bilibili.com/video/{{ $bvid }}/">Watch on Bilibili</a>
+      <a href="https://www.bilibili.com/video/{{ $bvid }}/{{ with $part }}?p={{ . }}{{ end }}">Watch{{ with $part }} P{{ . }}{{ end }} on Bilibili</a>
     </figcaption>
   </figure>
 {{- end -}}
