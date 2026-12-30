@@ -55,6 +55,14 @@ with the one from the video URL.
 {{< bilibili "BV1B7411m7LV" >}}
 ```
 
+For a multi-part video, add the part number after the BV ID, starting at 1.
+For example, a URL ending in `?p=2` corresponds to the following shortcode.
+Both the player and the link below it open part 2.
+
+```markdown
+{{< bilibili "BV1pJ411e7qd" 2 >}}
+```
+
 The player fits the article width at 16:9, supports fullscreen, and waits
 for the reader to start playback. The shortcode works with raw HTML disabled.
 
